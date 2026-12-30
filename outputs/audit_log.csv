@@ -1,0 +1,6 @@
+timestamp,item_id,user_id,action,status,reason,state_after
+2026-12-30T09:00:00Z,LAB-101,STU-01,checkout,ACCEPTED,OK,checked_out
+2026-12-30T09:15:00Z,LAB-101,STU-02,checkout,FLAGGED,DOUBLE_CHECKOUT,checked_out
+2026-12-30T10:00:00Z,LAB-999,STU-01,checkout,FLAGGED,UNKNOWN_ITEM,missing
+2026-12-30T11:00:00Z,LAB-102,STU-03,return,FLAGGED,ORPHAN_RETURN,available
+2026-12-30T12:00:00Z,LAB-101,STU-01,return,ACCEPTED,OK,available

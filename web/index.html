@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lab Checkout Audit Dashboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; background: #0f172a; color: #e2e8f0; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0 1.5rem; }
+    .card { background: #1e293b; border-radius: 10px; padding: 1rem; }
+    .filters { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    button { background: #334155; color: #f8fafc; border: 0; padding: 0.45rem 0.85rem; border-radius: 6px; cursor: pointer; }
+    button.active { background: #2563eb; }
+    table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid #334155; font-size: 0.92rem; }
+    .badge { padding: 0.2rem 0.5rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .ACCEPTED { background: #14532d; color: #86efac; }
+    .FLAGGED { background: #7f1d1d; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <h1>Lab Checkout Audit Dashboard</h1>
+  <div class="cards" id="summary"></div>
+  <div class="filters">
+    <button class="active" data-filter="ALL">All</button>
+    <button data-filter="ACCEPTED">Accepted</button>
+    <button data-filter="FLAGGED">Flagged</button>
+    <button data-filter="checked_out">State: checked_out</button>
+    <button data-filter="available">State: available</button>
+    <button data-filter="missing">State: missing</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Timestamp</th><th>Item</th><th>User</th><th>Action</th><th>Status</th><th>Reason</th><th>State After</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script>
+    const REPORT_PATHS = ["../outputs/audit_report.json", "./audit_report.json"];
+    let events = [];
+    let currentFilter = "ALL";
+
+    async function loadReport() {
+      for (const path of REPORT_PATHS) {
+        try {
+          const res = await fetch(path);
+          if (res.ok) return res.json();
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    function render() {
+      const tbody = document.getElementById("rows");
+      const filtered = events.filter((e) => {
+        if (currentFilter === "ALL") return true;
+        if (currentFilter === "ACCEPTED" || currentFilter === "FLAGGED") return e.status === currentFilter;
+        return e.state_after === currentFilter;
+      });
+      tbody.innerHTML = filtered.map((e) => `
+        <tr>
+          <td>${e.timestamp}</td>
+          <td>${e.item_id}</td>
+          <td>${e.user_id}</td>
+          <td>${e.action}</td>
+          <td><span class="badge ${e.status}">${e.status}</span></td>
+          <td>${e.reason}</td>
+          <td>${e.state_after}</td>
+        </tr>
+      `).join("");
+    }
+
+    loadReport().then((data) => {
+      if (!data) {
+        document.getElementById("summary").innerHTML = `<div class="card">Run <code>python -m src.cli</code> first to generate <code>outputs/audit_report.json</code>.</div>`;
+        return;
+      }
+      const s = data.summary || {};
+      document.getElementById("summary").innerHTML = `
+        <div class="card"><strong>Total Events</strong><div>${s.total_events ?? 0}</div></div>
+        <div class="card"><strong>Accepted</strong><div>${s.accepted ?? 0}</div></div>
+        <div class="card"><strong>Flagged</strong><div>${s.flagged ?? 0}</div></div>
+      `;
+      events = data.audit_log || [];
+      render();
+    });
+
+    document.querySelectorAll(".filters button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filters button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+  </script>
+</body>
+</html>

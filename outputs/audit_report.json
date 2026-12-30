@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "total_events": 5,
+    "accepted": 2,
+    "flagged": 3
+  },
+  "items": {
+    "LAB-101": {
+      "name": "Digital Multimeter",
+      "status": "available",
+      "borrower": null,
+      "days_out": 0
+    },
+    "LAB-102": {
+      "name": "ESP32 Kit",
+      "status": "available",
+      "borrower": null,
+      "days_out": 0
+    },
+    "LAB-103": {
+      "name": "Oscilloscope Probe Set",
+      "status": "available",
+      "borrower": null,
+      "days_out": 0
+    }
+  },
+  "audit_log": [
+    {
+      "timestamp": "2026-12-30T09:00:00Z",
+      "item_id": "LAB-101",
+      "user_id": "STU-01",
+      "action": "checkout",
+      "status": "ACCEPTED",
+      "reason": "OK",
+      "state_after": "checked_out"
+    },
+    {
+      "timestamp": "2026-12-30T09:15:00Z",
+      "item_id": "LAB-101",
+      "user_id": "STU-02",
+      "action": "checkout",
+      "status": "FLAGGED",
+      "reason": "DOUBLE_CHECKOUT",
+      "state_after": "checked_out"
+    },
+    {
+      "timestamp": "2026-12-30T10:00:00Z",
+      "item_id": "LAB-999",
+      "user_id": "STU-01",
+      "action": "checkout",
+      "status": "FLAGGED",
+      "reason": "UNKNOWN_ITEM",
+      "state_after": "missing"
+    },
+    {
+      "timestamp": "2026-12-30T11:00:00Z",
+      "item_id": "LAB-102",
+      "user_id": "STU-03",
+      "action": "return",
+      "status": "FLAGGED",
+      "reason": "ORPHAN_RETURN",
+      "state_after": "available"
+    },
+    {
+      "timestamp": "2026-12-30T12:00:00Z",
+      "item_id": "LAB-101",
+      "user_id": "STU-01",
+      "action": "return",
+      "status": "ACCEPTED",
+      "reason": "OK",
+      "state_after": "available"
+    }
+  ]
+}
