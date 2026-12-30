@@ -1,0 +1,43 @@
+[
+  {
+    "timestamp": "2026-12-30T09:00:00Z",
+    "item_id": "LAB-101",
+    "user_id": "STU-01",
+    "action": "checkout",
+    "badge_valid": true,
+    "days_out": 0
+  },
+  {
+    "timestamp": "2026-12-30T09:15:00Z",
+    "item_id": "LAB-101",
+    "user_id": "STU-02",
+    "action": "checkout",
+    "badge_valid": true,
+    "days_out": 0
+  },
+  {
+    "timestamp": "2026-12-30T10:00:00Z",
+    "item_id": "LAB-999",
+    "user_id": "STU-01",
+    "action": "checkout",
+    "badge_valid": true,
+    "days_out": 0
+  },
+  {
+    "timestamp": "2026-12-30T11:00:00Z",
+    "item_id": "LAB-102",
+    "user_id": "STU-03",
+    "action": "return",
+    "badge_valid": true,
+    "days_out": 0
+  },
+  {
+    "timestamp": "2026-12-30T12:00:00Z",
+    "item_id": "LAB-101",
+    "user_id": "STU-01",
+    "action": "return",
+    "badge_valid": true,
+    "days_out": 3,
+    "damaged": false
+  }
+]
