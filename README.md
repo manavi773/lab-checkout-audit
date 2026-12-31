@@ -1,5 +1,7 @@
 # Lab Checkout Simulator & Audit Log Tool
 
+![CI](https://github.com/manavi773/lab-checkout-audit/actions/workflows/ci.yml/badge.svg)
+
 A lightweight Python state machine, CLI, and static web dashboard that simulates lab equipment scan events (`checkout`, `return`), enforces borrowing rules, flags conflicts, and exports structured audit logs.
 
 Built for **SOSC Recruitment — Challenge 3 (Open Innovation)**.
@@ -44,3 +46,32 @@ lab-checkout-audit/
 │   └── audit_report.json      # Copy of outputs/audit_report.json for Pages
 ├── pyproject.toml             # pytest pythonpath configuration
 └── requirements.txt           # Project dependencies
+```
+
+## How to Run
+
+```powershell
+# Run unit tests
+pytest -v
+
+# Run CLI on sample scans and export CSV/JSON
+python -m src.cli
+```
+
+## Screenshots & Sample Output
+
+![Lab Checkout Audit Dashboard](docs/dashboard.png)
+
+Sample CLI summary (`outputs/audit_report.json`):
+
+```json
+{
+  "total_events": 5,
+  "accepted": 2,
+  "flagged": 3
+}
+```
+
+## Live Dashboard
+
+[https://manavi773.github.io/lab-checkout-audit/web/](https://manavi773.github.io/lab-checkout-audit/web/)
